@@ -73,7 +73,7 @@ export const Step2Schema = z.object({
     }, 'La fecha debe ser futura'),
 
   timeSlot: z.enum(TIME_SLOTS, {
-    errorMap: () => ({ message: 'Seleccioná un horario' }),
+    error: () => ({ message: 'Seleccioná un horario' }),
   }),
 
   artistId: z.string().min(1, 'Seleccioná un profesional'),
@@ -91,13 +91,13 @@ export const Step3Schema = z.object({
     ),
 
   bodyPart: z.enum(BODY_PARTS, {
-    errorMap: () => ({ message: 'Seleccioná una parte del cuerpo' }),
+    error: () => ({ message: 'Seleccioná una parte del cuerpo' }),
   }),
 
   description: z.string().max(300, 'La descripción no puede superar 300 caracteres').optional(),
 
   size: z.enum(TATTOO_SIZES, {
-    errorMap: () => ({ message: 'Seleccioná un tamaño' }),
+    error: () => ({ message: 'Seleccioná un tamaño' }),
   }),
 })
 
@@ -105,7 +105,7 @@ export type Step3Data = z.infer<typeof Step3Schema>
 
 export const Step4Schema = z.object({
   agreedToTerms: z.literal(true, {
-    errorMap: () => ({ message: 'Debés aceptar los términos para continuar' }),
+    error: () => ({ message: 'Debés aceptar los términos para continuar' }),
   }),
 })
 
